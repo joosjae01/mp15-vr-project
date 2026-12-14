@@ -9,17 +9,22 @@ public class AlterController : MonoBehaviour, IInteractor
     [SerializeField] private float _rotateSpeed;
 
     private IInteractable _holdItem;
+    private Transform _holdTransform;
     private Rigidbody _holdRigidbody;
+
     public GameObject InteractorObject => gameObject;
     public IInteractable CurrentTarget => _holdItem;
-
-    private bool _isAltered;
 
     private void Start() => Init();
     private void FixedUpdate()
     {
+        if (_holdItem == null) return;
+        if (CheckHold())
+        {
+            Release();
+            return;
+        }
         Rotate();
-        CheckInteractor();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -31,87 +36,70 @@ public class AlterController : MonoBehaviour, IInteractor
 
     private void OnTriggerStay(Collider other)
     {
-        if (_holdItem == null)
-        {
-            if (other.TryGetComponent<IInteractable>(out IInteractable interactable) && interactable.Interactor == null)
-            {
-                _holdItem = interactable;
-                _holdRigidbody = _holdItem.GameObject.GetComponent<Rigidbody>();
-                TryInteract();
-                _renderer.enabled = false;
-            }
-        }
+        if (_holdItem != null) return;
+        if (!other.TryGetComponent<IInteractable>(out IInteractable interactable)) return;
+        if (interactable.Interactor != null) return;
+
+        _holdItem = interactable;
+        _holdTransform = interactable.GameObject.transform;
+        _holdRigidbody = interactable.GameObject.GetComponent<Rigidbody>();
+
+        TryInteract();
+        _renderer.enabled = false;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.TryGetComponent<IInteractable>(out IInteractable interactable))
+        if (!other.TryGetComponent<IInteractable>(out IInteractable interactable)) return;
+
+        _renderer.enabled = false;
+
+        if (interactable == _holdItem)
         {
-            _renderer.enabled = false;
+            Release();
         }
     }
 
     public bool TryInteract()
     {
         if (_holdItem == null) return false;
-        SetItem();
-        StartRotate();
-        return true;
-    }
 
-    private void SetItem()
-    {
-        if (_holdItem == null) return;
+        _holdTransform.SetParent(_alterPivot);
+        _holdTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
-        Transform item = _holdItem.GameObject.transform;
-        item.SetParent(_alterPivot);
-        item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-
-        _holdRigidbody.linearVelocity = Vector3.zero;
-        _holdRigidbody.angularVelocity = Vector3.zero;
-        _holdRigidbody.isKinematic = true;
-        _holdRigidbody.useGravity = false;
-    }
-
-    private void StartRotate()
-    {
-        if (_holdItem == null) return;
-        _isAltered = true;
-    }
-
-    private void StopRotate()
-    {
-        _isAltered = false;
-
-        Transform item = _holdItem.GameObject.transform;
-
-        if (item.parent == _alterPivot)
+        if (_holdRigidbody != null)
         {
-            item.SetParent(null);
+            _holdRigidbody.linearVelocity = Vector3.zero;
+            _holdRigidbody.angularVelocity = Vector3.zero;
+            _holdRigidbody.isKinematic = true;
+            _holdRigidbody.useGravity = false;
         }
-
-        _holdRigidbody.linearVelocity = Vector3.zero;
-        _holdRigidbody.angularVelocity = Vector3.zero;
-        _holdRigidbody.isKinematic = false;
-        _holdRigidbody.useGravity = true;
-
-        _holdRigidbody = null;
-        _holdItem = null;
+        return true;
     }
 
     private void Rotate()
     {
-        if (!_isAltered) return;
         if (_holdItem != null)
         {
             _holdItem.GameObject.transform.Rotate(Vector3.up * _rotateSpeed * Time.deltaTime);
         }
     }
 
-    private void CheckInteractor()
+    private bool CheckHold()
     {
-        if (_holdItem == null) return;
-        if (_holdItem.Interactor != null) StopRotate();
+        return _holdTransform == null || _holdItem.Interactor != null || _holdTransform.parent != _alterPivot;
+    }
+
+    private void Release()
+    {
+        if(_holdTransform != null && _holdTransform.parent == _alterPivot)
+        {
+            _holdTransform.SetParent(null);
+        }
+
+        _holdItem = null;
+        _holdTransform = null;
+        _holdRigidbody = null;
     }
 
     private void Init()
