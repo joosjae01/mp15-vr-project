@@ -16,7 +16,11 @@ public class AlterController : MonoBehaviour, IInteractor
     private bool _isAltered;
 
     private void Start() => Init();
-    private void FixedUpdate() => Rotate();
+    private void FixedUpdate()
+    {
+        Rotate();
+        CheckInteractor();
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<IInteractable>(out IInteractable interactable))
@@ -35,11 +39,6 @@ public class AlterController : MonoBehaviour, IInteractor
                 _holdRigidbody = _holdItem.GameObject.GetComponent<Rigidbody>();
                 TryInteract();
             }
-        }
-
-        else
-        {
-            CheckInteractor();
         }
     }
 
