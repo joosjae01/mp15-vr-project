@@ -20,7 +20,6 @@ public class ObjectPool
         {
             GameObject tempObject = Object.Instantiate(_prefab, transform);
             IPoolable poolable = tempObject.GetComponent<IPoolable>();
-            poolable.GameObject = tempObject;
             poolable.GameObject.SetActive(false);
             poolable.Source = this;
             _pool.Push(poolable);
