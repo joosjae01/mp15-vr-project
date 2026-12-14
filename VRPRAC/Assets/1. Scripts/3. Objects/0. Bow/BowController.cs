@@ -22,7 +22,6 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     private Transform _targetHand;
     private Transform _pullingHand;
 
-    private float _tensionForce;
     private HashSet<IInteractor> _hoveringInteractor = new();
 
     private void Awake() => CacheComponents();
@@ -71,7 +70,6 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
 
         _targetHand = null;
         _pullingHand = null;
-        _tensionForce = 0.0f;
         _rigidbody.isKinematic = false;
 
         transform.SetParent(null);
@@ -82,7 +80,6 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     {
         if (tension < _minTension) return;
 
-        // TODO : 화살 발사
         _currentArrow = (IArrow)_poolService.Take(_arrowPrefab);
         _currentArrow.SetToFire(tension, _muzzlePoint);
         Debug.Log($"{name} = 현재 장력 : {tension}");
