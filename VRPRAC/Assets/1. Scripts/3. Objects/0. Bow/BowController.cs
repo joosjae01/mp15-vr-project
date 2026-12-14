@@ -3,11 +3,15 @@ using UnityEngine;
 
 public class BowController : MonoBehaviour, IInteractable, IGrabable
 {
-    [SerializeField] private Transform _muzzlePoint;
-    [SerializeField] private BowString _bowString;
-    [SerializeField] private float _minTension;
-    [SerializeField] private float _maxTension;
-    [SerializeField] private float _offset;
+    [Header("Transform of Muzzle")][SerializeField] private Transform _muzzlePoint;
+    [Header("Bow String")][SerializeField] private BowString _bowString;
+    [Header("Minimum Tension for Fire")][SerializeField] private float _minTension;
+    [Header("Maximum Tension of Fire")][SerializeField] private float _maxTension;
+    [Header("Offset for (Bow to Player)")][SerializeField] private float _offset;
+    [Header("Arrow Prefab")][SerializeField] private GameObject _arrowPrefab;
+
+    private IPoolService _poolService;
+    private IArrow _currentArrow;
 
     private Rigidbody _rigidbody;
     private Outline _outline;
@@ -20,6 +24,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
 
     private void Awake() => CacheComponents();
     private void OnEnable() => BindEvents();
+    private void Start() => GetServices();
     private void OnDisable() => UnbindEvents();
 
     public void Grab(Transform pivot)
@@ -70,6 +75,9 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         if (tension < _minTension) return;
 
         // TODO : 화살 발사
+        _currentArrow = (IArrow)_poolService.Take(_arrowPrefab);
+        _currentArrow.SetToFire(tension, _muzzlePoint);
+        Debug.Log($"{name} = 현재 장력 : {tension}");
 
         _pullingHand = null;
         transform.localRotation = Quaternion.identity;
@@ -91,5 +99,10 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     {
         _rigidbody = GetComponent<Rigidbody>();
         _outline = GetComponent<Outline>();
+    }
+
+    private void GetServices()
+    {
+        _poolService = ServiceLocator.Get<IPoolService>();
     }
 }
