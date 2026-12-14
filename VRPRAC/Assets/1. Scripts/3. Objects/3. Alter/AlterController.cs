@@ -19,9 +19,9 @@ public class AlterController : MonoBehaviour, IInteractor
     private void FixedUpdate() => Rotate();
     private void OnTriggerEnter(Collider other)
     {
-        if(other.TryGetComponent<IInteractable>(out IInteractable interactable))
+        if (other.TryGetComponent<IInteractable>(out IInteractable interactable))
         {
-            _renderer.enabled = true;     
+            _renderer.enabled = true;
         }
     }
 
@@ -29,20 +29,17 @@ public class AlterController : MonoBehaviour, IInteractor
     {
         if (_holdItem == null)
         {
-            if(other.TryGetComponent<IInteractable>(out IInteractable interactable) && interactable.Interactor == null)
+            if (other.TryGetComponent<IInteractable>(out IInteractable interactable) && interactable.Interactor == null)
             {
-                if(interactable.Interactor == null)
-                {
-                    _holdItem = interactable;
-                    _holdRigidbody = _holdItem.GameObject.GetComponent<Rigidbody>();
-                    TryInteract();
-                }
+                _holdItem = interactable;
+                _holdRigidbody = _holdItem.GameObject.GetComponent<Rigidbody>();
+                TryInteract();
             }
         }
 
         else
         {
-           CheckInteractor();
+            CheckInteractor();
         }
     }
 
@@ -64,10 +61,16 @@ public class AlterController : MonoBehaviour, IInteractor
 
     private void SetItem()
     {
-        if(_holdItem == null) return;
+        if (_holdItem == null) return;
+
+        Transform item = _holdItem.GameObject.transform;
+        item.SetParent(_alterPivot);
+        item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+
+        _holdRigidbody.linearVelocity = Vector3.zero;
+        _holdRigidbody.angularVelocity = Vector3.zero;
         _holdRigidbody.isKinematic = true;
         _holdRigidbody.useGravity = false;
-        _holdItem.GameObject.transform.position = _alterPivot.transform.position;
     }
 
     private void StartRotate()
@@ -79,28 +82,36 @@ public class AlterController : MonoBehaviour, IInteractor
     private void StopRotate()
     {
         _isAltered = false;
+
+        Transform item = _holdItem.GameObject.transform;
+
+        if (item.parent == _alterPivot)
+        {
+            item.SetParent(null);
+        }
+
+        _holdRigidbody.linearVelocity = Vector3.zero;
+        _holdRigidbody.angularVelocity = Vector3.zero;
         _holdRigidbody.isKinematic = false;
         _holdRigidbody.useGravity = true;
+
+        _holdRigidbody = null;
         _holdItem = null;
     }
 
     private void Rotate()
     {
         if (!_isAltered) return;
-        if(_holdItem != null)
+        if (_holdItem != null)
         {
-            _holdItem.GameObject.transform.Rotate(Vector3.up * _rotateSpeed *  Time.deltaTime);
+            _holdItem.GameObject.transform.Rotate(Vector3.up * _rotateSpeed * Time.deltaTime);
         }
     }
 
     private void CheckInteractor()
     {
         if (_holdItem == null) return;
-
-        if(_holdItem.Interactor != null)
-        {
-            StopRotate();
-        }
+        if (_holdItem.Interactor != null) StopRotate();
     }
 
     private void Init()
