@@ -69,7 +69,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimRenderer
   _sphereCaster: {fileID: 3102643683779133353}
-  _height: 1
+  _maxLength: 10
+  _height: 0.1
   _segments: 20
 --- !u!120 &5614826217550417489
 LineRenderer:
@@ -212,6 +213,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabController
   _sphereCaster: {fileID: 3102643683779133353}
+  _grabInput: {fileID: -5982496924579745919, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  _aimRenderer: {fileID: 8546536707272968304}
 --- !u!1 &1225805524560925648
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,7 +621,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimRenderer
   _sphereCaster: {fileID: 7926048958383982140}
-  _height: 1
+  _maxLength: 10
+  _height: 0.1
   _segments: 20
 --- !u!120 &6247800848100146632
 LineRenderer:
@@ -761,6 +765,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabController
   _sphereCaster: {fileID: 7926048958383982140}
+  _grabInput: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  _aimRenderer: {fileID: 5605656282243282294}
 --- !u!1 &7035154020783161275
 GameObject:
   m_ObjectHideFlags: 0
