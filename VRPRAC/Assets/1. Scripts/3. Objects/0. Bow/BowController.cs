@@ -10,6 +10,9 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     [Header("Offset for (Bow to Player)")][SerializeField] private float _offset;
     [Header("Arrow Prefab")][SerializeField] private GameObject _arrowPrefab;
 
+    public GameObject GameObject{ get => gameObject; }
+    public IInteractor Interactor { get; private set; }
+
     private IPoolService _poolService;
     private IArrow _currentArrow;
 
@@ -38,7 +41,11 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         _bowString.SetPull(true);
     }
 
-    public void Interact(IInteractor interactor) => Grab(interactor.InteractorObject.transform);
+    public void Interact(IInteractor interactor)
+    {
+        Interactor = interactor;
+        Grab(interactor.InteractorObject.transform);
+    }
 
     public void OnFocus(IInteractor interactor)
     {
@@ -55,6 +62,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
 
     public void Unleash(Transform pivot)
     {
+        Interactor = null;
         if (_targetHand != pivot) return;
         if (_targetHand == null) return;
 

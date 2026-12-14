@@ -12,6 +12,8 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
 
     public UnityAction<Transform> OnPulled;
     public UnityAction<float> OnReleased;
+    public GameObject GameObject { get; }
+    public IInteractor Interactor { get; private set; }
 
     private Transform _pullingHand;
     private Vector3 _firstPosition;
@@ -52,7 +54,11 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
         OnPulled?.Invoke(_pullingHand);
     }
 
-    public void Interact(IInteractor interactor) => Grab(interactor.InteractorObject.transform);
+    public void Interact(IInteractor interactor)
+    {
+        Interactor = interactor;
+        Grab(interactor.InteractorObject.transform);
+    }
 
     public void OnFocus(IInteractor interactor)
     {
@@ -73,6 +79,7 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
         transform.localPosition = _firstPosition;
         _elapsed = 0.0f;
         _pullingHand = null;
+        Interactor = null;
     }
 
     private float CalculateTension()

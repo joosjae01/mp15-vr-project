@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 
 public class ArrowController : MonoBehaviour, IPoolable, IArrow
@@ -15,10 +14,18 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     private Rigidbody _rigidBody;
     private IDelayService _delayService;
 
+    private bool _isFlying;
+
     private void Awake() => CacheComponents();
-    private void OnEnable()
+    private void OnEnable() => IsReturned = false;
+    private void FixedUpdate() => SetDirection();
+
+    private void SetDirection()
     {
-        IsReturned = false;
+        if (!_isFlying) return;
+
+        if(_rigidBody.linearVelocity ==  Vector3.zero) return;
+        transform.rotation = Quaternion.LookRotation(_rigidBody.linearVelocity);
     }
 
     public void ReturnToPool()
@@ -50,6 +57,7 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
 
     private void Init()
     {
+        _isFlying = false;
         _rigidBody.linearVelocity = Vector3.zero;
         _rigidBody.angularVelocity = Vector3.zero;
         StopReturn();
@@ -59,6 +67,8 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     {
         transform.SetPositionAndRotation(muzzlePoint.position, muzzlePoint.rotation);
         _rigidBody.AddForce(muzzlePoint.forward * tension * _forwardForceRate, ForceMode.Impulse);
+
+        _isFlying = true;
         StartReturn();
     }
 }
