@@ -1,4 +1,4 @@
-using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -6,6 +6,9 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
 {
     [SerializeField] private float _maxPullDistance;
     [SerializeField] private float _pullingSpeed;
+    [SerializeField] private List<Transform> _stringPoints;
+
+    private LineRenderer _lineRenderer;
 
     public UnityAction<Transform> OnPulled;
     public UnityAction<float> OnReleased;
@@ -16,8 +19,13 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     public bool CanPull { get; private set; } = false;
     private float _elapsed;
 
+    private void Awake() => CacheComponents();
     private void Start() => Init();
-    private void LateUpdate() => MoveToHand();
+    private void FixedUpdate()
+    {
+        MoveToHand();
+        LinkStrings();
+    }
 
     private void MoveToHand()
     {
@@ -26,6 +34,13 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
         _elapsed += Time.deltaTime;
         if (_elapsed >= 1) _elapsed = 1.0f;
         transform.position = Vector3.Lerp(transform.position, _pullingHand.position, _pullingSpeed * _elapsed);
+    }
+
+    private void LinkStrings()
+    {
+        _lineRenderer.SetPosition(0, _stringPoints[0].position);
+        _lineRenderer.SetPosition(1, transform.position);
+        _lineRenderer.SetPosition(2, _stringPoints[1].position);
     }
 
     public void Grab(Transform pivot)
@@ -56,7 +71,7 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
         float tension = CalculateTension();
         OnReleased?.Invoke(tension);
         transform.localPosition = _firstPosition;
-
+        _elapsed = 0.0f;
         _pullingHand = null;
     }
 
@@ -64,8 +79,9 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     {
         if(_pullingHand == null) return 0.0f;
 
-        Vector3 handOffset = _pullingHand.position - _firstPosition;
-        float distance = Vector3.Dot(handOffset, -transform.forward);
+        Vector3 handOffset = transform.localPosition - _firstPosition;
+        float pullForce = -handOffset.z;
+        float distance = Mathf.Clamp(pullForce, 0.0f, _maxPullDistance);
 
         if(distance < 0.0f) distance = 0.0f;
         else if(distance > _maxPullDistance) distance = _maxPullDistance;
@@ -78,5 +94,12 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     {
         _firstPosition = transform.localPosition;
         _elapsed = 0.0f;
+
+        _lineRenderer.positionCount = _stringPoints.Count + 1;
+    }
+
+    private void CacheComponents()
+    {
+        _lineRenderer = GetComponent<LineRenderer>();
     }
 }
