@@ -5,7 +5,7 @@ public class VFXController : MonoBehaviour, IPoolable
     [Header("Particle Prefab")]
     [SerializeField] private ParticleSystem _particle;
 
-    public GameObject GameObject { get; set; }
+    public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
     
     private IDelayService _delayService;
