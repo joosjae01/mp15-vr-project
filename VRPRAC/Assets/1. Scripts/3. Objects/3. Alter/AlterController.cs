@@ -38,6 +38,7 @@ public class AlterController : MonoBehaviour, IInteractor
                 _holdItem = interactable;
                 _holdRigidbody = _holdItem.GameObject.GetComponent<Rigidbody>();
                 TryInteract();
+                _renderer.enabled = false;
             }
         }
     }
