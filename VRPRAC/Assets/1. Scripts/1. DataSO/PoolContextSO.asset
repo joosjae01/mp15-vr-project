@@ -15,3 +15,5 @@ MonoBehaviour:
   ListToPool:
   - Prefab: {fileID: 5081173356263482597, guid: dd55da668c4737b468ba9dc91de21739, type: 3}
     Count: 30
+  - Prefab: {fileID: 7599513285442758829, guid: 4acbb73db1cacf44ba36ff1af8726611, type: 3}
+    Count: 30
