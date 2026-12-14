@@ -7,11 +7,13 @@ public class VFXController : MonoBehaviour, IPoolable
 
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
+    public bool IsReturned { get; private set; }
     
     private IDelayService _delayService;
     private Transform _target;
 
     private void Start() => GetServices();
+    private void OnEnable() => IsReturned = false;
     private void OnDisable() => Init();
     private void FixedUpdate() => Chase();
 
@@ -37,5 +39,9 @@ public class VFXController : MonoBehaviour, IPoolable
         _delayService.Delay(_particle.main.duration, ReturnToPool);
     }
     public void Play(Transform target) => _target = target;
-    public void ReturnToPool() => Source.Push(this);
+    public void ReturnToPool()
+    {
+        Source.Push(this);
+        IsReturned = true;
+    }
 }

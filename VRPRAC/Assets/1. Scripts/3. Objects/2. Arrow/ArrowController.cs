@@ -1,28 +1,64 @@
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ArrowController : MonoBehaviour, IPoolable, IArrow
 {
-    [Header("Force Bonus (forward)")][SerializeField] private float _forwardForceRate;
-    [Header("Force Bonus (up)")][SerializeField] private float _upForceRate;
+    [Header("Force Bonus")][SerializeField] private float _forwardForceRate;
+    [SerializeField] private Transform _arrowTip;
+    [SerializeField] private float _lifeTime;
     
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
+    public bool IsReturned{ get; private set; }
 
+    private Coroutine _returnRoutine;
     private Rigidbody _rigidBody;
+    private IDelayService _delayService;
 
     private void Awake() => CacheComponents();
+    private void OnEnable()
+    {
+        IsReturned = false;
+    }
 
-    public void ReturnToPool() => Source.Push(this);
+    public void ReturnToPool()
+    {
+        if (IsReturned) return;
+        Source.Push(this);
+        Init();
+        IsReturned = true;
+    }
+
     private void CacheComponents()
     {
         _rigidBody = GetComponent<Rigidbody>();
+        _rigidBody.centerOfMass = _arrowTip.localPosition;
+    }
+
+    private void StartReturn()
+    {
+        if (_delayService == null) _delayService = ServiceLocator.Get<IDelayService>();
+        _returnRoutine = _delayService.Delay(_lifeTime, ReturnToPool);
+    }
+
+    private void StopReturn()
+    {
+        if (_returnRoutine == null) return;
+        StopCoroutine(_returnRoutine);
+        _returnRoutine = null;
+    }
+
+    private void Init()
+    {
+        _rigidBody.linearVelocity = Vector3.zero;
+        _rigidBody.angularVelocity = Vector3.zero;
+        StopReturn();
     }
 
     public void SetToFire(float tension, Transform muzzlePoint)
     {
         transform.SetPositionAndRotation(muzzlePoint.position, muzzlePoint.rotation);
-        _rigidBody.AddForce(muzzlePoint.forward * tension * _forwardForceRate);
-        _rigidBody.AddForce(muzzlePoint.up * tension * _upForceRate);
+        _rigidBody.AddForce(muzzlePoint.forward * tension * _forwardForceRate, ForceMode.Impulse);
+        StartReturn();
     }
 }
