@@ -1,33 +1,25 @@
 using System;
+using UnityEngine;
 
-public class ScoreService : IScoreService
+public class ScoreService : MonoBehaviour, IScoreService
 {
-    public int Score { get; private set; }
+    [field:SerializeField] public IntVariable Score { get; private set; }
+    [field: SerializeField] public GameEvent OnScoreChanged { get; private set;  }
 
-    public ScoreService(int score) => Score = score;
-    public event Action<int> OnScoreChanged;
+    private void Start()
+    {
+        Score.Value = 0;
+    }
 
     public void Decrease(int score)
     {
-        if ((Score - score) >= 0)
-        {
-            Score -= score;
-        }
-        else
-        {
-            Score = 0;
-        }
-        
-        OnScoreChanged?.Invoke(Score);
+        Score.Value = Mathf.Max(Score.Value - score, 0);
+        OnScoreChanged?.Raise();
     }
 
     public void Increase(int score)
     {
-        Score += score;
-        OnScoreChanged?.Invoke(Score);
+        Score.Value += score;
+        OnScoreChanged?.Raise();
     }
-
-    public void AddListener(Action<int> action) => OnScoreChanged += action;
-    public void RemoveListener(Action<int> action) => OnScoreChanged -= action;
-    public void RemoveAllListener() => OnScoreChanged = null;
 }
