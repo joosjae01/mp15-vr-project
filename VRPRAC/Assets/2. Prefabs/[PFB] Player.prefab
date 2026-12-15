@@ -51,7 +51,7 @@ MonoBehaviour:
   _length: 1000
   _targetLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 1096
   _grabLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -603,7 +603,7 @@ MonoBehaviour:
   _length: 1000
   _targetLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 1096
   _grabLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -1055,7 +1055,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Controller Left
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3718224901187835141, guid: 1392f805216c47742996d4742c80721c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1117,7 +1118,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Controller Right
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2983433689305697426, guid: 9f3369e30fbd31f4bb596b1a99babe83, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
