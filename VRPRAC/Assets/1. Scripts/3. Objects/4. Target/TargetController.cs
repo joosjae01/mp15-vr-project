@@ -6,6 +6,7 @@ public class TargetController : MonoBehaviour, ITarget, IPoolable
     [SerializeField] private float _moveSpeed;
     [SerializeField] private LayerMask _arrowLayer;
     [SerializeField] private LayerMask _removerLayer;
+    public GameEvent<int> OnTargetHitted;
 
     public bool IsReturned { get; private set;}
     public GameObject GameObject { get => gameObject; }
@@ -16,18 +17,18 @@ public class TargetController : MonoBehaviour, ITarget, IPoolable
     {
         if((_arrowLayer.value & (1 << other.gameObject.layer))!= 0)
         {
+            RaiseScore();
             ReturnToPool();
-            GetPoint();
         } else if((_removerLayer.value & (1 << other.gameObject.layer))!= 0){
             ReturnToPool();
         }
     }
 
-    private void Move() => transform.Translate(transform.forward * _moveSpeed * Time.deltaTime);
+    private void Move() => transform.Translate(transform.right * _moveSpeed * Time.deltaTime, Space.World);
 
-    public int GetPoint()
+    public void RaiseScore()
     {
-        return _point;
+        OnTargetHitted?.Raise(_point);
     }
 
     public void ReturnToPool()
