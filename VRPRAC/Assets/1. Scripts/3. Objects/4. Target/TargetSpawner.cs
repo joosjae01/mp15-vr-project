@@ -45,13 +45,8 @@ public class TargetSpawner : MonoBehaviour
             if(GameTimer.Value <= _intenseTime && !_isIntense)
             {
                 _isIntense = true;
+                OnGameIntense?.Raise();
             }
-        }
-
-        if (_isIntense)
-        {
-            _isIntense = true;
-            OnGameIntense?.Raise();
         }
     }
 

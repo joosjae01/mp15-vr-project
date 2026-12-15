@@ -12,6 +12,7 @@ public class ButtonController : MonoBehaviour, IInteractable
 
     public void Interact(IInteractor interactor)
     {
+        Score.Value = 0;
         OnButtonPressed?.Raise();
         OnScoreChanged?.Raise();
         Debug.Log($"{name} : Button Pressed");
@@ -26,7 +27,6 @@ public class ButtonController : MonoBehaviour, IInteractable
     public void DeactiveButton()
     {
         gameObject.SetActive(false);
-        Score.Value = 0;
     }
 
     public void OnFocus(IInteractor interactor)

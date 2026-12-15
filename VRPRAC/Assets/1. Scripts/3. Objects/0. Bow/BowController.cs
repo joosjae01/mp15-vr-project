@@ -28,7 +28,11 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
 
     private void Awake() => CacheComponents();
     private void OnEnable() => BindEvents();
-    private void Start() => GetServices();
+    private void Start()
+    {
+        Init();
+        GetServices();
+    }
     private void OnDisable() => UnbindEvents();
 
     public void Grab(Transform pivot)
@@ -41,6 +45,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         _rigidbody.isKinematic = true;
         _bowString.SetPull(true);
         OnBowEquip?.Raise();
+        _bowString.gameObject.SetActive(true);
     }
 
     public void Interact(IInteractor interactor)
@@ -76,6 +81,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         _rigidbody.isKinematic = false;
 
         transform.SetParent(null);
+        _bowString.gameObject.SetActive(false);
     }
 
     private void HandleOnPulled(Transform pullingHand) => _pullingHand = pullingHand;
@@ -112,5 +118,10 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     private void GetServices()
     {
         _poolService = ServiceLocator.Get<IPoolService>();
+    }
+
+    private void Init()
+    {
+        _bowString.gameObject.SetActive(false);
     }
 }
