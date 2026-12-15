@@ -1,4 +1,4 @@
 public interface ITarget
 {   
-    public int GetPoint();
+    public void RaiseScore();
 }
