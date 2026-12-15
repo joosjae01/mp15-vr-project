@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private int _rotateDirection;
     private bool _isMoving;
     private bool _isRotating;
+
+    private void Awake() => CacheComponents();
 
     private void OnEnable()
     {
@@ -108,7 +109,7 @@ public class PlayerMovement : MonoBehaviour
         _rotateInput.action.canceled -= OnRotateInputStopped;
     }
 
-    private void GetComponents()
+    private void CacheComponents()
     {
         _rigidBody = GetComponent<Rigidbody>();
     }
