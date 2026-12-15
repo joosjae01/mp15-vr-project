@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1041674884383702734, guid: 1c289f1e455a09a4088345b891006887, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fdad9957dc55a0e43b4788850909ff0b, type: 2}
     - target: {fileID: 4741042774727167177, guid: 1c289f1e455a09a4088345b891006887, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -55,6 +59,10 @@ PrefabInstance:
     - target: {fileID: 6915049328104261050, guid: 1c289f1e455a09a4088345b891006887, type: 3}
       propertyPath: _moveSpeed
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6915049328104261050, guid: 1c289f1e455a09a4088345b891006887, type: 3}
+      propertyPath: _removerLayer.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 7541782927802957701, guid: 1c289f1e455a09a4088345b891006887, type: 3}
       propertyPath: m_Size.x

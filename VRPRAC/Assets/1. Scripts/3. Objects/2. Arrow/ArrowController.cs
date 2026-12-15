@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ArrowController : MonoBehaviour, IPoolable, IArrow
@@ -5,6 +6,7 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     [Header("Force Bonus")][SerializeField] private float _forwardForceRate;
     [SerializeField] private Transform _arrowTip;
     [SerializeField] private float _lifeTime;
+    [SerializeField] private LayerMask _wallLayer;
     
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
@@ -19,6 +21,13 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     private void Awake() => CacheComponents();
     private void OnEnable() => IsReturned = false;
     private void FixedUpdate() => SetDirection();
+    private void OnCollisionEnter(Collision collision)
+    {
+        if((_wallLayer.value & (1 << collision.gameObject.layer))!= 0)
+        {
+            ReturnToPool();
+        }
+    }
 
     private void SetDirection()
     {
@@ -31,9 +40,9 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     public void ReturnToPool()
     {
         if (IsReturned) return;
-        Source.Push(this);
-        Init();
         IsReturned = true;
+        Init();
+        Source.Push(this);
     }
 
     private void CacheComponents()
@@ -51,7 +60,7 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     private void StopReturn()
     {
         if (_returnRoutine == null) return;
-        StopCoroutine(_returnRoutine);
+        _delayService.Stop(_returnRoutine);
         _returnRoutine = null;
     }
 

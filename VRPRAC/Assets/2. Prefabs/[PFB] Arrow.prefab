@@ -142,6 +142,9 @@ MonoBehaviour:
   _forwardForceRate: 15
   _arrowTip: {fileID: 6011797129911218570}
   _lifeTime: 3
+  _wallLayer:
+    serializedVersion: 2
+    m_Bits: 320
 --- !u!114 &-8328142026616109185
 MonoBehaviour:
   m_ObjectHideFlags: 0

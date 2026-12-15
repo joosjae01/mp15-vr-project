@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 268765253}
   - component: {fileID: 268765252}
   - component: {fileID: 268765251}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 'Wall[3]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -525,7 +525,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -689,7 +689,7 @@ GameObject:
   - component: {fileID: 395896676}
   - component: {fileID: 395896675}
   - component: {fileID: 395896674}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 'Wall[4]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -839,7 +839,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -992,7 +992,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 749470596}
-  m_Layer: 0
+  - component: {fileID: 749470597}
+  m_Layer: 8
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1018,6 +1019,33 @@ Transform:
   - {fileID: 395896677}
   m_Father: {fileID: 236015669}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &749470597
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749470595}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &862486835
 GameObject:
   m_ObjectHideFlags: 0
@@ -1474,6 +1502,7 @@ MonoBehaviour:
   - {fileID: 1944892498}
   - {fileID: 1768945300}
   _spawnPeriod: 1
+  _gameTime: 30
   OnGameCleared: {fileID: 11400000, guid: 0cb6f3c30abb94e44ab396450fa5badc, type: 2}
 --- !u!4 &1191374246
 Transform:
@@ -1511,7 +1540,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1191374245}
           m_TargetAssemblyTypeName: TargetSpawner, Assembly-CSharp
-          m_MethodName: StartSpawn
+          m_MethodName: StartGame
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2058,7 +2087,7 @@ GameObject:
   - component: {fileID: 1730330555}
   - component: {fileID: 1730330554}
   - component: {fileID: 1730330553}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 'Wall[2]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2170,7 +2199,7 @@ GameObject:
   - component: {fileID: 1742944579}
   - component: {fileID: 1742944578}
   - component: {fileID: 1742944577}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 'Wall[1]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2908,6 +2937,10 @@ PrefabInstance:
     - target: {fileID: 293690211020978297, guid: 065b09c6092385a41894943d69b73ffc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6130576142165269747, guid: 065b09c6092385a41894943d69b73ffc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.75
       objectReference: {fileID: 0}
     - target: {fileID: 6883983418792285344, guid: 065b09c6092385a41894943d69b73ffc, type: 3}
       propertyPath: m_Name
