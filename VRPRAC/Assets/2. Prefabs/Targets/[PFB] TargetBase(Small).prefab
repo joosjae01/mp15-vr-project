@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6915049328104261050, guid: 1c289f1e455a09a4088345b891006887, type: 3}
       propertyPath: _moveSpeed
-      value: 15
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7541782927802957701, guid: 1c289f1e455a09a4088345b891006887, type: 3}
       propertyPath: m_Size.x

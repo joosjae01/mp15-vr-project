@@ -176,6 +176,7 @@ MonoBehaviour:
   _removerLayer:
     serializedVersion: 2
     m_Bits: 0
+  OnTargetHitted: {fileID: 11400000, guid: 66f5aa8cbc1e01641b4271dd1571ec41, type: 2}
 --- !u!65 &7541782927802957701
 BoxCollider:
   m_ObjectHideFlags: 0
