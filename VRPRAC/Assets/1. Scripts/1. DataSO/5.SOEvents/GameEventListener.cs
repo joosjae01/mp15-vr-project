@@ -1,9 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GameEventListener : MonoBehaviour
 {
     public List<GameEventContext> Context;
+    private Dictionary<GameEvent, UnityEvent> _eventDict = new();
+
+    private void Awake()
+    {
+        foreach (GameEventContext ctx in Context)
+        {
+            _eventDict[ctx.Event] = ctx.Response;
+        }
+    }
 
     private void OnEnable()
     {
@@ -21,11 +31,8 @@ public class GameEventListener : MonoBehaviour
         }
     }
 
-    public void OnEventRaised()
-    {
-        foreach (GameEventContext ctx in Context)
-        {
-            ctx.Response?.Invoke();
-        }
+    public void OnEventRaised(GameEvent gameEvent){
+        if (!_eventDict.TryGetValue(gameEvent, out UnityEvent unityEvent)) return;
+        unityEvent?.Invoke();
     }
 }

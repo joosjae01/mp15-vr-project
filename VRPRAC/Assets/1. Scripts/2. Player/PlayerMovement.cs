@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _rotateSpeed;
     private Vector3 _direction;
+    private Rigidbody _rigidBody;
 
     private int _rotateDirection;
     private bool _isMoving;
@@ -29,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
     private void Move()
     {
         if (!_isMoving) return;
-        transform.Translate(_direction * _moveSpeed * Time.deltaTime);
+        _rigidBody.linearVelocity = (_direction * _moveSpeed);
     }
 
     private void Rotate()
@@ -56,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnMoveInputStopped(InputAction.CallbackContext ctx)
     {
         _direction = Vector3.zero;
+        _rigidBody.linearVelocity = Vector3.zero;
         _isMoving = false;
     }
 
@@ -104,5 +106,10 @@ public class PlayerMovement : MonoBehaviour
         _moveInput.action.canceled -= OnMoveInputStopped;
         _rotateInput.action.performed -= OnRotateInputStarted;
         _rotateInput.action.canceled -= OnRotateInputStopped;
+    }
+
+    private void GetComponents()
+    {
+        _rigidBody = GetComponent<Rigidbody>();
     }
 }

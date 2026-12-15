@@ -145,6 +145,8 @@ MonoBehaviour:
   _wallLayer:
     serializedVersion: 2
     m_Bits: 320
+  OnArrowShot: {fileID: 11400000, guid: e5d593dc7a471b047bac82780fcdffb8, type: 2}
+  OnArrowHit: {fileID: 11400000, guid: b6186b6ffeff4b142adb15dab71f5ee3, type: 2}
 --- !u!114 &-8328142026616109185
 MonoBehaviour:
   m_ObjectHideFlags: 0

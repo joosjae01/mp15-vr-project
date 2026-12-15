@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class TargetSpawner : MonoBehaviour
@@ -7,13 +8,21 @@ public class TargetSpawner : MonoBehaviour
     [SerializeField] private List<Transform> _spawnPointList;
     [SerializeField] private float _spawnPeriod;
     [SerializeField] private float _gameTime;
+    [SerializeField] private float _intenseTime;
+    public FloatVariable GameTimer;
 
+    public GameEvent OnGameStarted;
+    public GameEvent OnGameIntense;
     public GameEvent OnGameCleared;
+    public GameEvent OnTimerChanged;
 
     private IPoolService _poolService;
     private IDelayService _delayService;
     private TargetData _targetData;
     private Coroutine _spawnRoutine;
+
+    private bool _isSpawning = false;
+    private bool _isIntense = false;
 
     private void Start()
     {
@@ -21,20 +30,44 @@ public class TargetSpawner : MonoBehaviour
         Init();
     }
 
-    public void StartGame()
+    private void Update()
     {
-        StartSpawn();
-        _delayService.Delay(_gameTime, StopSpawn);
+        if (_isSpawning)
+        {
+            GameTimer.Value = Mathf.Max(GameTimer.Value - Time.deltaTime, 0.0f);
+            OnTimerChanged?.Raise();
+            if (GameTimer.Value == 0.0f)
+            {
+                StopSpawn();
+                return;
+            }
+
+            if(GameTimer.Value <= _intenseTime && !_isIntense)
+            {
+                _isIntense = true;
+            }
+        }
+
+        if (_isIntense)
+        {
+            _isIntense = true;
+            OnGameIntense?.Raise();
+        }
     }
 
     public void StartSpawn()
     {
         if (_spawnRoutine != null) _delayService.Stop(_spawnRoutine);
-       _spawnRoutine = _delayService.Repeat(_spawnPeriod, SpawnTarget);
+        _isSpawning = true;
+        _isIntense = false;
+        GameTimer.Value = _gameTime;
+        _spawnRoutine = _delayService.Repeat(_spawnPeriod, SpawnTarget);
+        OnGameStarted?.Raise();
     }
 
     public void StopSpawn()
     {
+        _isSpawning = false;
         _delayService.Stop(_spawnRoutine);
         _spawnRoutine = null;
         OnGameCleared?.Raise();

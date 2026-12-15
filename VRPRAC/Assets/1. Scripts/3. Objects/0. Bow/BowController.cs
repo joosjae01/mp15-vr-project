@@ -13,6 +13,8 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     public GameObject GameObject{ get => gameObject; }
     public IInteractor Interactor { get; private set; }
 
+    public GameEvent OnBowEquip;
+
     private IPoolService _poolService;
     private IArrow _currentArrow;
 
@@ -38,6 +40,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         _targetHand = pivot;
         _rigidbody.isKinematic = true;
         _bowString.SetPull(true);
+        OnBowEquip?.Raise();
     }
 
     public void Interact(IInteractor interactor)

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6151738587864174407}
   - component: {fileID: 6688859913542917429}
   - component: {fileID: 6092971815157200756}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: BowString
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7342148166077470319}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: StringPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -231,7 +231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6252701033318579875}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: 'StringPoint[1]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -262,7 +262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8796016880216032924}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1446230209036669045}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: 'StringPoint[0]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -328,7 +328,7 @@ GameObject:
   - component: {fileID: 9058648422274519723}
   - component: {fileID: 619737428834591511}
   - component: {fileID: 4038575372426390855}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -433,7 +433,7 @@ GameObject:
   - component: {fileID: 1397841944402453586}
   - component: {fileID: 8579829466164141594}
   - component: {fileID: 3381762213955506731}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: '[PFB] Bow'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -494,6 +494,7 @@ MonoBehaviour:
   _maxTension: 5
   _offset: 0.65
   _arrowPrefab: {fileID: 7599513285442758829, guid: 4acbb73db1cacf44ba36ff1af8726611, type: 3}
+  OnBowEquip: {fileID: 11400000, guid: 957e861c561b23e499956687e28f6ef6, type: 2}
 --- !u!54 &8579829466164141594
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -551,7 +552,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7043485680648312986}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -624,6 +625,10 @@ PrefabInstance:
     - target: {fileID: 2145057437523679844, guid: d8c327919fb4dcd40922bb352a9fbf0a, type: 3}
       propertyPath: m_Name
       value: FREE GREAT BOW 1 COLOR 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2145057437523679844, guid: d8c327919fb4dcd40922bb352a9fbf0a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

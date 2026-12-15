@@ -7,7 +7,10 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     [SerializeField] private Transform _arrowTip;
     [SerializeField] private float _lifeTime;
     [SerializeField] private LayerMask _wallLayer;
-    
+
+    public GameEvent OnArrowShot;
+    public GameEvent OnArrowHit;
+
     public GameObject GameObject { get => gameObject; }
     public ObjectPool Source { get; set; }
     public bool IsReturned{ get; private set; }
@@ -25,6 +28,7 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
     {
         if((_wallLayer.value & (1 << collision.gameObject.layer))!= 0)
         {
+            OnArrowHit?.Raise();
             ReturnToPool();
         }
     }
@@ -78,6 +82,7 @@ public class ArrowController : MonoBehaviour, IPoolable, IArrow
         _rigidBody.AddForce(muzzlePoint.forward * tension * _forwardForceRate, ForceMode.Impulse);
 
         _isFlying = true;
+        OnArrowShot?.Raise();
         StartReturn();
     }
 }
