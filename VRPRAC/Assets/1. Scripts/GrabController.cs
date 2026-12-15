@@ -44,7 +44,7 @@ public class GrabController : MonoBehaviour, IInteractor
     public bool TryInteract()
     {
         if (CurrentTarget == null) return false;
-
+        Debug.Log($"{name} : 현재 타겟 {CurrentTarget}");
         CurrentTarget.Interact(this);
         return true;
     }
@@ -77,18 +77,21 @@ public class GrabController : MonoBehaviour, IInteractor
 
     private void StartGrab(InputAction.CallbackContext context) => Grab();
     private void StopGrab(InputAction.CallbackContext context) => Release();
+    private void StartInteract(InputAction.CallbackContext context) => TryInteract(); 
 
     private void ActiveInput() => _grabInput.action.Enable();
     private void DeactiveInput() => _grabInput.action.Disable();
 
     private void BindInputEvents()
     {
+        _grabInput.action.performed += StartInteract;
         _grabInput.action.performed += StartGrab;
         _grabInput.action.canceled += StopGrab;
     }
 
     private void UnbindInputEvents()
     {
+        _grabInput.action.performed -= StartInteract;
         _grabInput.action.performed -= StartGrab;
         _grabInput.action.canceled -= StopGrab;
     }
