@@ -6,13 +6,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private InputActionReference _moveInput;
     [SerializeField] private InputActionReference _rotateInput;
     [SerializeField] private float _moveSpeed;
-    [SerializeField] private float _rotateSpeed;
+    [SerializeField] private float _snapAngle;
     private Vector3 _direction;
     private Rigidbody _rigidBody;
 
     private int _rotateDirection;
     private bool _isMoving;
-    private bool _isRotating;
 
     private void Awake() => CacheComponents();
 
@@ -25,7 +24,6 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
-        Rotate();
     }
 
     private void Move()
@@ -36,8 +34,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Rotate()
     {
-        if (!_isRotating) return;
-        transform.Rotate(Vector3.up, _rotateSpeed * Time.deltaTime * _rotateDirection);
+        transform.Rotate(Vector3.up, _snapAngle * _rotateDirection);
     }
 
     private void OnDisable()
@@ -72,13 +69,12 @@ public class PlayerMovement : MonoBehaviour
         {
             _rotateDirection = 1;
         }
-        _isRotating = true;
     }
 
     private void OnRotateInputStopped(InputAction.CallbackContext ctx)
     {
+        Rotate();
         _rotateDirection = 0;
-        _isRotating = false;
     }
 
     private void ActiveInputEvents()
