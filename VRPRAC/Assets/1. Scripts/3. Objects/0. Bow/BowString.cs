@@ -8,10 +8,12 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     [SerializeField] private float _pullingSpeed;
     [SerializeField] private List<Transform> _stringPoints;
 
+    public FloatVariable Tension;
+    public GameEvent OnTensionChanged;
     private LineRenderer _lineRenderer;
 
     public UnityAction<Transform> OnPulled;
-    public UnityAction<float> OnReleased;
+    public UnityAction OnReleased;
     public GameObject GameObject { get; }
     public IInteractor Interactor { get; private set; }
 
@@ -27,6 +29,8 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     {
         MoveToHand();
         LinkStrings();
+        Tension.Value = CalculateTension();
+        OnTensionChanged?.Raise();
     }
 
     private void MoveToHand()
@@ -74,8 +78,7 @@ public class BowString : MonoBehaviour, IInteractable, IGrabable
     {
         if (_pullingHand == null) return;
 
-        float tension = CalculateTension();
-        OnReleased?.Invoke(tension);
+        OnReleased?.Invoke();
         transform.localPosition = _firstPosition;
         _elapsed = 0.0f;
         _pullingHand = null;

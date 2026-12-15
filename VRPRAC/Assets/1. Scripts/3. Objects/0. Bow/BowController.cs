@@ -10,10 +10,13 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     [Header("Offset for (Bow to Player)")][SerializeField] private float _offset;
     [Header("Arrow Prefab")][SerializeField] private GameObject _arrowPrefab;
 
+    public FloatVariable Tension;
     public GameObject GameObject{ get => gameObject; }
     public IInteractor Interactor { get; private set; }
 
     public GameEvent OnBowEquip;
+    public GameEvent OnBowReleased;
+    public GameEvent OnTensionChanged;
 
     private IPoolService _poolService;
     private IArrow _currentArrow;
@@ -25,6 +28,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     private Transform _pullingHand;
 
     private HashSet<IInteractor> _hoveringInteractor = new();
+    private TensionBarController _tensionBar;
 
     private void Awake() => CacheComponents();
     private void OnEnable() => BindEvents();
@@ -45,6 +49,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
         _rigidbody.isKinematic = true;
         _bowString.SetPull(true);
         OnBowEquip?.Raise();
+        _tensionBar.Active();
         _bowString.gameObject.SetActive(true);
     }
 
@@ -82,16 +87,20 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
 
         transform.SetParent(null);
         _bowString.gameObject.SetActive(false);
+        _tensionBar.Deactive();
+        OnBowReleased?.Raise();
     }
 
     private void HandleOnPulled(Transform pullingHand) => _pullingHand = pullingHand;
-    private void HandleOnReleased(float tension)
+    private void HandleOnReleased()
     {
-        if (tension < _minTension) return;
+        if (Tension.Value < _minTension) return;
 
         _currentArrow = (IArrow)_poolService.Take(_arrowPrefab);
-        _currentArrow.SetToFire(tension, _muzzlePoint);
-        Debug.Log($"{name} = 현재 장력 : {tension}");
+        _currentArrow.SetToFire(Tension.Value, _muzzlePoint);
+        Debug.Log($"{name} = 현재 장력 : {Tension.Value}");
+        Tension.Value = 0.0f;
+        OnTensionChanged?.Raise();
 
         _pullingHand = null;
         transform.localRotation = Quaternion.identity;
@@ -113,6 +122,7 @@ public class BowController : MonoBehaviour, IInteractable, IGrabable
     {
         _rigidbody = GetComponent<Rigidbody>();
         _outline = GetComponent<Outline>();
+        _tensionBar = GetComponent<TensionBarController>();
     }
 
     private void GetServices()
