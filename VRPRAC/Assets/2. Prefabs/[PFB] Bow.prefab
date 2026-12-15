@@ -495,7 +495,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6110033857198637504
 GameObject:
@@ -570,7 +570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BowController
   _muzzlePoint: {fileID: 7043485680648312986}
   _bowString: {fileID: 6151738587864174407}
-  _minTension: 0.15
+  _minTension: 0.25
   _maxTension: 1
   _offset: 0.65
   _arrowPrefab: {fileID: 7599513285442758829, guid: 4acbb73db1cacf44ba36ff1af8726611, type: 3}

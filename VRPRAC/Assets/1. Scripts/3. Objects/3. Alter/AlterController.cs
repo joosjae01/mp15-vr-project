@@ -98,6 +98,7 @@ public class AlterController : MonoBehaviour, IInteractor
         }
 
         _holdItem = null;
+        _holdRigidbody.useGravity = true;
         _holdTransform = null;
         _holdRigidbody = null;
     }
