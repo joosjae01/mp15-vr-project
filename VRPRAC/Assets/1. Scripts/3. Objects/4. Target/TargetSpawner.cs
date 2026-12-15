@@ -7,6 +7,8 @@ public class TargetSpawner : MonoBehaviour
     [SerializeField] private List<Transform> _spawnPointList;
     [SerializeField] private float _spawnPeriod;
 
+    public GameEvent OnGameCleared;
+
     private IPoolService _poolService;
     private IDelayService _delayService;
     private TargetData _targetData;
@@ -27,6 +29,7 @@ public class TargetSpawner : MonoBehaviour
     {
         _delayService.Stop(_spawnRoutine);
         _spawnRoutine = null;
+        OnGameCleared?.Raise();
     }
 
     private void SpawnTarget()
