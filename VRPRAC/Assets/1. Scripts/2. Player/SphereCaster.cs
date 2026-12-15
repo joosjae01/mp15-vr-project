@@ -21,7 +21,7 @@ public class SphereCaster : MonoBehaviour
         Ray ray = new Ray(transform.position, transform.forward);
         RaycastHit hit;
 
-        if (Physics.SphereCast(ray, _radius, out hit, _targetLayer))
+        if (Physics.SphereCast(ray, _radius, out hit, _length, _targetLayer))
         {
             _onTargetHovered?.Invoke(hit.point);
             if(hit.transform.TryGetComponent<IInteractable>(out IInteractable interactable))
